@@ -1,5 +1,24 @@
 
 ---
+import '../styles/global.css';
+
+const pageTitle = "About Me";
+
+const identity = {
+    name: "Mori",
+    age: "20",
+    location: "Roaming",
+    occupation: "Freelancer",
+    hobbies: ["Music", "Film", "Game", "Art"],
+    skills: ["JavaScript", "Python", "HTML", "CSS", "React", "Node.js"]
+};
+
+const happy = true;
+const goal = 3;
+const finished = true;
+const skillcolor = "crimson";
+const frontweight = "bold";
+const textcase = "uppercase";
 ---
 <a href="/">Home</a>
 <a href="/about">About</a>
@@ -8,27 +27,42 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>About Me</title>
+    <title>{pageTitle}</title>
 </head>
 
 <body>
-    <h1>THis is a simple about page.</h1>
+    <h1>{pageTitle}</h1>
     <h2>我是谁？</h2>
-    <p>我叫Mori 尝试第一次制作一个网页。我希望这里可以成为我的个人电子博物馆，收藏我喜欢的音乐、游戏、绘画和电影</p>
+    <p>我叫 {identity.name}，今年 {identity.age} 岁。我在 {identity.location}，是一名 {identity.occupation}。我的爱好是 {identity.hobbies.join("、")}，我的技能是 {identity.skills.join("、")}。</p>
+    <p>我的技能：</p>
+<ul>
+    {identity.skills.map((skill) => <li class="skill">{skill}</li>)}
+</ul>
+    {happy && <p>我很开心！</p>
+}
+{finished && <p>我完成了这节课程</p>}
+{goal === 3 ? <p>我的目标是在三天内完成。</p> : <p>我的目标不是在三天内完成。</p>}
 </body>
 </html>
 
-<style>
-    body {
-        background: #151515;
+<style define:vars={{skillcolor, frontweight, textcase}}>
+      body {
+        background: #000000;
         color: #eeeeee;
         font-family: Arial, sans-serif;
         max-width: 800px;
         margin: 100px auto;
         padding: 20px;
-    }
-
-    h1 {
-        color: #ffffff;
-    }
-</style>
+      }
+      h1 {
+        color: purple;
+        background-color: #000000;
+        font-size: 4rem;
+        font-family: Arial, sans-serif;
+      }
+      .skill {
+        color: var(--skillcolor);
+        font-weight: var(--frontweight);
+        text-transform: var(--textcase);
+      }
+    </style>
